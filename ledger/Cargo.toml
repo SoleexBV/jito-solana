@@ -87,7 +87,10 @@ trees = { workspace = true }
 [dependencies.rocksdb]
 # Avoid the vendored bzip2 within rocksdb-sys that can cause linker conflicts
 # when also using the bzip2 crate
-version = "0.22.0"
+#version = "0.22.0"
+# The authors won't release the patch compatible with gcc15 and so we're stuck with git dependency
+git = "https://github.com/rust-rocksdb/rust-rocksdb.git"
+rev = "55d68c3"
 default-features = false
 features = ["lz4"]
 
