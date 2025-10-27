@@ -5301,6 +5301,31 @@ fn adjust_ulimit_nofile(enforce_ulimit_nofile: bool) -> Result<()> {
     Ok(())
 }
 
+// see https://github.com/jito-labs/jito-solana/blob/47de95cd391dea1009964de7615b11172ec5a46c/ledger/src/blockstore.rs#L5436
+// make test function public since `Entry` differs in our fork vs v2.2.1
+pub fn make_slot_entries_with_transactions(num_entries: u64) -> Vec<Entry> {
+    let mut entries: Vec<Entry> = Vec::new();
+
+    for x in 0..num_entries {
+        let transaction = solana_transaction::Transaction::new_with_compiled_instructions(
+            &[&Keypair::new()],
+            &[solana_pubkey::new_rand()],
+            Hash::default(),
+            vec![solana_pubkey::new_rand()],
+            vec![solana_message::compiled_instruction::CompiledInstruction::new(1, &(), vec![0])],
+        );
+        entries.push(solana_entry::entry::next_entry_mut(
+            &mut Hash::default(),
+            0,
+            vec![transaction],
+        ));
+        let mut tick = create_ticks(1, 0, solana_sha256_hasher::hash(&serialize(&x).unwrap()));
+        entries.append(&mut tick);
+    }
+
+    entries
+}
+
 #[cfg(test)]
 pub mod tests {
     use {

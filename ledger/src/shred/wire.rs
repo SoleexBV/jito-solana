@@ -73,7 +73,7 @@ pub(crate) const fn get_signature_range() -> Range<usize> {
 }
 
 #[inline]
-pub(super) fn get_shred_variant(shred: &[u8]) -> Result<ShredVariant, Error> {
+pub fn get_shred_variant(shred: &[u8]) -> Result<ShredVariant, Error> {
     let Some(&shred_variant) = shred.get(64) else {
         return Err(Error::InvalidPayloadSize(shred.len()));
     };
@@ -81,7 +81,7 @@ pub(super) fn get_shred_variant(shred: &[u8]) -> Result<ShredVariant, Error> {
 }
 
 #[inline]
-pub(super) fn get_shred_type(shred: &[u8]) -> Result<ShredType, Error> {
+pub fn get_shred_type(shred: &[u8]) -> Result<ShredType, Error> {
     get_shred_variant(shred).map(ShredType::from)
 }
 
@@ -147,7 +147,7 @@ fn get_data_size(shred: &[u8]) -> Result<u16, Error> {
 }
 
 #[inline]
-pub(crate) fn get_data(shred: &[u8]) -> Result<&[u8], Error> {
+pub fn get_data(shred: &[u8]) -> Result<&[u8], Error> {
     match get_shred_variant(shred)? {
         ShredVariant::LegacyCode | ShredVariant::LegacyData | ShredVariant::MerkleCode { .. } => {
             Err(Error::InvalidShredType)
