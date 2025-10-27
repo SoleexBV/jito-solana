@@ -86,7 +86,7 @@ use {solana_keypair::Keypair, solana_perf::packet::Packet, solana_signer::Signer
 mod common;
 mod legacy;
 pub mod merkle;
-mod merkle_tree;
+pub mod merkle_tree;
 pub mod payload;
 mod shred_code;
 pub mod shred_data;
