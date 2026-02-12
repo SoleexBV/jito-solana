@@ -67,6 +67,16 @@ $ cd jito-solana
 $ ./cargo build
 ```
 
+```sh
+# If cargo fails with a zeroize version conflict (rustls ^1.8 vs curve25519-dalek <1.4),
+# the fix is to reset the anchor submodule to the last known-good commit:
+git submodule update --init --recursive anchor
+git -C anchor checkout 92dcb88cfc3751939667aa73c87341d50d86effc
+
+# Then verify:
+cargo c
+```
+
 > [!NOTE]
 > Note that this builds a debug version that is **not suitable for running a testnet or mainnet validator**. Please read [`docs/src/cli/install.md`](docs/src/cli/install.md#build-from-source) for instructions to build a release version for test and production uses.
 
