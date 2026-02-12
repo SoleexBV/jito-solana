@@ -59,31 +59,6 @@ fn write_headers(
 }
 
 fn write_shred_variant(writer: impl Writer, variant: &ShredVariant) -> WriteResult<()> {
-    let byte: u8 = match variant {
-        ShredVariant::MerkleCode {
-            proof_size,
-            resigned,
-            ..
-        } => {
-            let mut byte = 0b0110_0000u8;
-            if *resigned {
-                byte |= 0b0001_0000;
-            }
-            byte | (proof_size & 0x0F)
-        }
-        ShredVariant::MerkleData {
-            proof_size,
-            resigned,
-            ..
-        } => {
-            let mut byte = 0b1000_0000u8;
-            if *resigned {
-                byte |= 0b0010_0000;
-            }
-            byte | (proof_size & 0x0F)
-        }
-        ShredVariant::LegacyCode => 0b0101_1010,
-        ShredVariant::LegacyData => 0b1010_0101,
-    };
+    let byte = u8::from(*variant);
     <Pod<u8> as SchemaWrite<DefaultConfig>>::write(writer, &byte)
 }
