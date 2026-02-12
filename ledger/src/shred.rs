@@ -93,6 +93,7 @@ pub mod shred_data;
 mod stats;
 pub mod traits;
 pub mod wire;
+pub mod wincode_impls;
 
 // Alias for shred::wire::* for the old code.
 // New code should use shred::wire::*.

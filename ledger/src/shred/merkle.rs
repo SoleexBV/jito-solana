@@ -928,7 +928,12 @@ fn make_stub_shred(
         // For coding shreds {common,coding} headers are not part of the
         // erasure coded slice and need to be written to the payload here.
         let mut payload = vec![0u8; ShredCode::SIZE_OF_PAYLOAD];
-        bincode::serialize_into(&mut payload[..], &(&common_header, &coding_header))?;
+        let header_bytes = crate::shred::wincode_impls::serialize_headers(
+            &common_header,
+            &coding_header,
+        )
+        .map_err(|_| Error::InvalidPayloadSize(0))?;
+        payload[..header_bytes.len()].copy_from_slice(&header_bytes);
         Shred::ShredCode(ShredCode {
             common_header,
             coding_header,

@@ -124,6 +124,7 @@ thiserror = { workspace = true }
 tokio = { workspace = true, features = ["full"] }
 tokio-stream = { workspace = true }
 trees = { workspace = true }
+wincode = "0.4.4"
 
 [dependencies.rocksdb]
 # Avoid the vendored bzip2 within rocksdb-sys that can cause linker conflicts
@@ -156,6 +157,10 @@ name = "blockstore"
 
 [[bench]]
 name = "make_shreds_from_entries"
+harness = false
+
+[[bench]]
+name = "shred_header_serialization"
 harness = false
 
 [lints]
